@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", system-ui, sans-serif;
+
+    /* Brand colours */
+    --brand-navy: #102A43;
+    --brand-blue: #176B87;
+    --brand-teal: #18A999;
+    --brand-emerald: #27AE60;
+
+    /* Light theme surfaces & text */
+    --bg-page: #F4F7FA;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #F8FAFC;
+    --bg-sidebar: #102A43;
+    --bg-nav-active: #176B87;
+    --bg-success: #E8F5ED;
+    --bg-info: #E9F3F7;
+    --bg-warning: #FDF4E6;
+    --bg-error: #FDECEC;
+
+    --text-primary: #172B3A;
+    --text-secondary: #526477;
+    --border-color: #DCE5EC;
+
+    /* Semantic & button tokens */
+    --btn-primary-bg: #27AE60;
+    --btn-primary-hover: #219653;
+    --btn-secondary-bg: #176B87;
+    --btn-secondary-hover: #135870;
+
+    --color-success: #27AE60;
+    --color-info: #176B87;
+    --color-warning: #D99024;
+    --color-error: #DC5252;
+    --color-neutral: #7B8996;
+  }
+
+  html.dark {
+    --bg-page: #0B1726;
+    --bg-card: #14283D;
+    --bg-elevated: #1B344B;
+    --bg-sidebar: #102A43;
+    --bg-nav-active: #176B87;
+    --bg-success: #133128;
+    --bg-info: #123147;
+    --bg-warning: #322614;
+    --bg-error: #371C24;
+
+    --text-primary: #F4F7FA;
+    --text-secondary: #A9BAC9;
+    --border-color: #294258;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
